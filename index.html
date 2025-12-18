@@ -247,9 +247,10 @@ function renderTable(containerId, g){
           html+=`<td class="status-icon">⏳</td>`;
         else
           html+=`<td>${escapeHtml(raw)}</td>`;
-      }else{
-        html+=`<td>${escapeHtml(raw)}</td>`;
       }
+        else{
+          html += `<td></td>`; // ✅ status vazio = célula vazia
+    }
     });
 
     html+="</tr>";
