@@ -248,9 +248,10 @@ function renderTable(containerId, g){
         else
           html+=`<td>${escapeHtml(raw)}</td>`;
       }
-        else{
-          html += `<td></td>`; // ✅ status vazio = célula vazia
-    }
+       else{
+          html += `<td>${escapeHtml(raw)}</td>`;
+      }
+
     });
 
     html+="</tr>";
