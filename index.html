@@ -196,11 +196,15 @@ function escapeHtml(s){
   return String(s ?? "").replace(/[&<>]/g,m=>({ "&":"&amp;","<":"&lt;",">":"&gt;" }[m]));
 }
 function formatCell(cell){
-  if(cell==null)return "";
-  if(typeof cell==="object"){
-    if(cell.f)return cell.f;
-    if(cell.v)return formatCell(cell.v);
+  if (cell === null || cell === undefined) return "";
+
+  // objeto GViz
+  if (typeof cell === "object"){
+    if (cell.f !== undefined && cell.f !== null) return String(cell.f);
+    if (cell.v !== undefined && cell.v !== null) return formatCell(cell.v);
+    return ""; // ✅ evita [object Object]
   }
+
   return String(cell);
 }
 
